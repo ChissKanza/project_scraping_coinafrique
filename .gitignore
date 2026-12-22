@@ -1,2 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local files
+.env
+.DS_Store
+Thumbs.db
+
+# Local SQLite database created by the app
 coinafrique.db
 *.db
