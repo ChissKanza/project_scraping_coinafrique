@@ -2,7 +2,7 @@
 
 A Streamlit app that collects animal listings (dogs, sheep, poultry and others) from [CoinAfrique Senegal](https://sn.coinafrique.com), cleans them, stores them in a SQLite database and explores them in a dashboard.
 
-Author: Christian Mugeni Kanza, Master's in AI & Data Science (course project).
+Author: Christian Mugeni Kanza.
 
 ## What it does
 
@@ -11,7 +11,7 @@ The app (`app.py`) has four pages:
 1. **BeautifulSoup scraping:** choose categories and a number of pages, then collect listings live.
 2. **WebScraper CSV import:** load and clean a CSV exported with the Web Scraper browser extension.
 3. **Analytics dashboard:** prices, categories and locations, with Plotly charts.
-4. **Evaluation:** a link to the course's feedback form (KoboToolbox).
+4. **Evaluation:** a link to a feedback form (KoboToolbox).
 
 ## How it works
 
