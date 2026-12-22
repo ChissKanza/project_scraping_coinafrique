@@ -1,82 +1,53 @@
-# CoinAfrique Animaux Sénégal
+# CoinAfrique Senegal: animal listings scraper and dashboard
 
-Ce dépôt contient une petite application **Streamlit** qui recense les annonces d'animaux publiées sur
-CoinAfrique Sénégal. Elle s'appuie sur un scraper dédié et une base de données SQLite pour stocker
-les résultats.
+A Streamlit app that collects animal listings (dogs, sheep, poultry and others) from [CoinAfrique Senegal](https://sn.coinafrique.com), cleans them, stores them in a SQLite database and explores them in a dashboard.
 
----
+Author: Christian Mugeni Kanza, Master's in AI & Data Science (course project).
 
-## 📦 Structure du projet
+## What it does
 
-```
-app.py              # Interface Streamlit (dark theme personnalisé)
-scraper.py          # Logique de récupération et de nettoyage des annonces
-database.py         # Wrapper SQLite (3 tables : annonces brutes, nettoyées et évaluations)
+The app (`app.py`) has four pages:
 
-data/               # Copies CSV générées à la main / sorties de scraping
-web scraper/        # mêmes CSV (peut être supprimé)
-utils/              # notebooks d'expérimentation
-```
+1. **BeautifulSoup scraping:** choose categories and a number of pages, then collect listings live.
+2. **WebScraper CSV import:** load and clean a CSV exported with the Web Scraper browser extension.
+3. **Analytics dashboard:** prices, categories and locations, with Plotly charts.
+4. **Evaluation:** a link to the course's feedback form (KoboToolbox).
 
-La base SQLite générée est `coinafrique.db` à la racine.
+## How it works
 
-## 🔧 Prérequis
+| File | Role |
+|---|---|
+| `scraper.py` | Downloads listing pages with `requests`, parses them with BeautifulSoup (several fallback selectors), waits 0.8 s between pages, cleans prices and removes duplicates. |
+| `database.py` | Creates and reads a local SQLite database (`coinafrique.db`) with three tables: raw listings, cleaned listings, evaluations. |
+| `app.py` | The Streamlit interface. |
+| `utils/scraping_des_données_avec_bs4.ipynb` | Exploration notebook used to build the scraper. |
+| `data/listings_sample.csv` | A cleaned sample of 1,066 listings (title, price, location, category), produced with the project's own cleaning function. |
 
-- Python 3.8+ (le projet a été développé avec 3.13 sous Windows)
-- La majorité des bibliothèques se gèrent via `pip`.
-
-Installer les dépendances :
+## Run it locally
 
 ```bash
-pip install -r requirements.txt   # si vous ajoutez ce fichier
-# ou simplement :
-pip install streamlit pandas plotly beautifulsoup4 requests
+git clone https://github.com/ChissKanza/project_scraping_coinafrique.git
+cd project_scraping_coinafrique
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-> `sqlite3` fait partie de la bibliothèque standard de Python.
+The app opens at http://localhost:8501. The SQLite database is created on first run.
 
-## 🚀 Lancer l'application
+## About the data
 
-1. Positionnez-vous dans le dossier du projet :
-   `cd c:\Users\chris\OneDrive\Desktop\coinafrique_animaux`
-2. Démarrez Streamlit :
-   ```bash
-   streamlit run app.py
-   ```
-3. L'interface s'ouvre dans le navigateur (http://localhost:8501 par défaut).
+- The sample in `data/` keeps only listing information: title, raw and numeric price, location, category. It contains no links to sellers' profiles.
+- Earlier commits of this repository held the raw scraping exports, which included those links. They are no longer in the current version.
+- The scraper is meant for occasional, small-scale use for learning. If you reuse it, respect CoinAfrique's terms of use and keep a delay between requests.
+- The site's HTML can change at any time, which would break the selectors in `scraper.py`.
 
-L'interface permet de visualiser des KPIs, des tableaux de données et de lancer un nouveau scraping.
+## Limitations
 
-## 🛠 Modules principaux
+- No automated tests yet.
+- Prices "on request" (*Prix sur demande*) cannot be analysed and are kept as empty values.
 
-### `scraper.py`
-- Contient des fonctions pour parcourir les catégories (`Chiens`, `Moutons`, ...)
-- Garde en mémoire des sélecteurs « fallback » robustes.
-- Nettoie les données (prix, doublons, etc.) et retourne des `DataFrame`.
-- Offre également un utilitaire pour traiter un export de l'extension Web Scraper.
+## License
 
-### `database.py`
-- Initialise la base SQLite (3 tables).
-- Fonctions de sauvegarde (`annonces_brutes`, `annonces_nettoyees`, `evaluations`).
-- Quelques helpers de lecture/compte et de purge.
-
-### `app.py`
-- Interface Streamlit entièrement stylisée en « dark premium ».
-- Utilise `scraper` et `database` pour récupérer et afficher les annonces.
-- Prévoyez d'ajouter des évaluations (table `evaluations`).
-
-## 🧪 Données existantes
-
-Les sous-dossiers `data/` et `web scraper/` contiennent des exports `.csv` précédemment
-utilisés pour tester. Ils ne sont pas nécessaires au fonctionnement de l'application mais
-peuvent servir de base pour ré-importer des annonces.
-
-## 📝 Suggestions
-
-- Ajouter un `requirements.txt` ou `pyproject.toml` pour la gestion des dépendances.
-- Mettre en place un fichier `.gitignore` pour exclure `__pycache__` et `coinafrique.db`.
-- Documenter les workflows de scraping ou transformer `scraper` en package installable.
-
----
-
-© 2026 — Utilisation libre, pas de licence explicite fournie.
+MIT, see [LICENSE](LICENSE).
